@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#161A20">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Faltantes — Álbum Copa 2026</title>
+<style>
+  :root{
+    --ink:#161A20;
+    --paper:#DFE4EA;
+    --card:#FFFFFF;
+    --line:#C2CBD5;
+    --muted:#6C7885;
+    --holo-a:#00D9C0;
+    --holo-b:#6E5BFF;
+    --holo-c:#FF3D8B;
+    --slot:#F2F5F8;
+    --r:10px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:15px;
+    line-height:1.45;
+    padding:0 14px calc(28px + env(safe-area-inset-bottom));
+    max-width:900px;
+    margin:0 auto;
+  }
+  .cond{font-family:"Barlow Condensed","Oswald","Roboto Condensed",Impact,sans-serif;letter-spacing:.01em}
+
+  header{padding:18px 0 6px;display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+  .brand{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .reset{font-size:12px;color:var(--muted);background:none;border:none;padding:6px;text-decoration:underline}
+
+  /* HERO */
+  .hero{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 16px 14px;margin-bottom:12px}
+  .bignum{font-size:76px;line-height:.86;font-weight:700;letter-spacing:-.02em;font-family:"Barlow Condensed","Oswald","Roboto Condensed",Impact,sans-serif}
+  .bigsub{font-size:13px;color:var(--muted);margin-top:6px}
+  .strip{display:flex;flex-wrap:wrap;gap:3px;margin-top:14px}
+  .cell{width:12px;height:16px;border-radius:2px;background:var(--slot);border:1px dashed var(--line)}
+  .cell.on{border:1px solid transparent;background:linear-gradient(135deg,var(--holo-a),var(--holo-b) 55%,var(--holo-c))}
+
+  /* KPIs */
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:12px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px 12px}
+  .kpi b{display:block;font-size:26px;font-weight:700;line-height:1.1;font-family:"Barlow Condensed","Oswald","Roboto Condensed",Impact,sans-serif}
+  .kpi span{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+
+  /* ACTIONS */
+  .actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin-bottom:10px}
+  button.act{
+    background:var(--ink);color:#fff;border:none;border-radius:var(--r);
+    padding:14px 12px;font-size:14px;font-weight:600;font-family:inherit
+  }
+  button.act.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+  button.act:active{transform:translateY(1px)}
+
+  .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+  input[type=text],input[type=search]{
+    flex:1 1 160px;min-width:0;background:var(--card);border:1px solid var(--line);
+    border-radius:var(--r);padding:11px 12px;font-size:16px;font-family:inherit;color:var(--ink)
+  }
+  .tabs{display:flex;gap:6px}
+  .tab{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 12px;font-size:12px;font-weight:600;color:var(--muted);font-family:inherit}
+  .tab.sel{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+  /* GRUPOS */
+  #grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:8px}
+  .grp{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px 10px 12px}
+  .grp.done{opacity:.55}
+  .grp h3{margin:0 0 8px;font-size:15px;font-weight:700;letter-spacing:.08em;display:flex;justify-content:space-between;align-items:baseline}
+  .grp h3 em{font-style:normal;font-size:11px;font-weight:600;color:var(--muted);letter-spacing:.04em}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{
+    min-width:40px;padding:9px 8px;border-radius:8px;font-size:16px;font-weight:700;
+    background:var(--slot);border:1px dashed var(--line);color:var(--ink);font-family:inherit
+  }
+  .chip.got{
+    background:linear-gradient(135deg,var(--holo-a),var(--holo-b) 55%,var(--holo-c));
+    border:1px solid transparent;color:#fff;text-decoration:line-through;text-decoration-thickness:2px
+  }
+  .chip:active{transform:scale(.94)}
+
+  .empty{background:var(--card);border:1px dashed var(--line);border-radius:var(--r);padding:22px;text-align:center;color:var(--muted);font-size:14px}
+  .addbox{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px}
+  .addbox p{margin:0 0 8px;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;font-weight:700}
+  .addrow{display:flex;gap:8px}
+  .addrow button{background:var(--ink);color:#fff;border:none;border-radius:var(--r);padding:0 16px;font-weight:700;font-family:inherit;font-size:14px}
+  footer{margin-top:16px;font-size:11px;color:var(--muted);text-align:center;line-height:1.6}
+
+  #toast{
+    position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);
+    background:var(--ink);color:#fff;padding:12px 18px;border-radius:999px;font-size:13px;font-weight:600;
+    opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:50;max-width:88vw;text-align:center
+  }
+  #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+  @media (max-width:600px){
+    .kpis{grid-template-columns:repeat(2,1fr)}
+    #grid{grid-template-columns:1fr}
+    .bignum{font-size:64px}
+    .cell{width:11px;height:15px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">Álbum Copa 2026 · faltantes</div>
+  <button class="reset" onclick="resetAll()">zerar</button>
+</header>
+
+<section class="hero">
+  <div class="bignum" id="heroNum">0</div>
+  <div class="bigsub" id="heroSub">figurinhas faltando</div>
+  <div class="strip" id="strip"></div>
+</section>
+
+<section class="kpis">
+  <div class="kpi"><b id="kFalta">0</b><span>faltam</span></div>
+  <div class="kpi"><b id="kAchei">0</b><span>já consegui</span></div>
+  <div class="kpi"><b id="kPct">0%</b><span>da lista fechada</span></div>
+</section>
+
+<section class="actions">
+  <button class="act" onclick="copyCompact()">Copiar lista de faltantes</button>
+  <button class="act ghost" onclick="copyLines()">Copiar uma por linha</button>
+</section>
+
+<div class="toolbar">
+  <input type="search" id="q" placeholder="Buscar seleção (bra, uzb...)" oninput="render()">
+  <div class="tabs">
+    <button class="tab sel" id="t-falta" onclick="setFilter('falta')">Faltam</button>
+    <button class="tab" id="t-tudo" onclick="setFilter('tudo')">Tudo</button>
+    <button class="tab" id="t-achei" onclick="setFilter('achei')">Achei</button>
+  </div>
+</div>
+
+<div id="grid"></div>
+
+<div class="addbox">
+  <p>Faltou alguma na lista?</p>
+  <div class="addrow">
+    <input type="text" id="addIn" placeholder="Ex: BRA 12">
+    <button onclick="addSticker()">Add</button>
+  </div>
+</div>
+
+<footer>
+  Toque no número quando conseguir a figurinha — ela sai da contagem e da lista de copiar.<br>
+  Toque de novo pra desfazer. Tudo fica salvo no aparelho.
+</footer>
+
+<div id="toast"></div>
+
+<script>
+var KEY = "album-copa26-faltantes-v1";
+
+var BASE = [
+  ["FWC",[7]],["MEX",[6]],["RSA",[18]],["KOR",[11,15,17]],["CZE",[14,19]],
+  ["CAN",[1,13,18]],["BIH",[4,19]],["QAT",[1,4,19,20]],["SUI",[17,20]],
+  ["BRA",[1,5,9,14,19]],["MAR",[13]],["HAI",[3,12,19]],["SCO",[10]],
+  ["USA",[4,5,8,9,14]],["TUR",[2,3,5,6]],["CUW",[2,19]],["ECU",[1,8]],
+  ["NED",[5]],["JPN",[9,16,18]],["TUN",[2,5]],["BEL",[4]],["EGY",[13,19]],
+  ["IRN",[4,9,17,20]],["NZL",[6,12,20]],["ESP",[5]],["CPV",[11,16,20]],
+  ["KSA",[10,18,19]],["URU",[2,3,6,7,11]],["FRA",[3]],["SEN",[10]],
+  ["IRQ",[1,7,9,13,14]],["NOR",[19]],["ARG",[2,18,20]],["ALG",[12,14,17]],
+  ["AUT",[11]],["JOR",[2,15,18]],["POR",[12]],["COD",[5,14,18]],
+  ["UZB",[1,5,8,10,12,15,16]],["ENG",[1,11,18,20]],["CRO",[13]],
+  ["GHA",[1,2]],["PAN",[8,10,12,14]],["CC",[1,14]]
+];
+
+var got = {};
+var extra = [];
+var filter = "falta";
+
+function idOf(c,n){ return c + "-" + n; }
+
+function allGroups(){
+  var map = {}, order = [], i, j;
+  for(i=0;i<BASE.length;i++){
+    map[BASE[i][0]] = BASE[i][1].slice();
+    order.push(BASE[i][0]);
+  }
+  for(i=0;i<extra.length;i++){
+    var c = extra[i][0], n = extra[i][1];
+    if(!map[c]){ map[c] = []; order.push(c); }
+    if(map[c].indexOf(n) < 0) map[c].push(n);
+  }
+  var out = [];
+  for(i=0;i<order.length;i++){
+    var nums = map[order[i]];
+    nums.sort(function(a,b){ return a-b; });
+    out.push([order[i], nums]);
+  }
+  return out;
+}
+
+function stats(){
+  var g = allGroups(), total = 0, have = 0, i, j;
+  for(i=0;i<g.length;i++){
+    for(j=0;j<g[i][1].length;j++){
+      total++;
+      if(got[idOf(g[i][0], g[i][1][j])]) have++;
+    }
+  }
+  return { total: total, have: have, left: total - have };
+}
+
+function remainingText(compact){
+  var g = allGroups(), lines = [], i, j;
+  for(i=0;i<g.length;i++){
+    var c = g[i][0], nums = [];
+    for(j=0;j<g[i][1].length;j++){
+      var n = g[i][1][j];
+      if(!got[idOf(c,n)]) nums.push(n);
+    }
+    if(nums.length === 0) continue;
+    if(compact){
+      lines.push(c + " " + nums.join(", "));
+    } else {
+      for(j=0;j<nums.length;j++) lines.push(c + " " + nums[j]);
+    }
+  }
+  var s = stats();
+  if(lines.length === 0) return "Álbum completo. Não falta nenhuma.";
+  return "Faltam " + s.left + " figurinhas:\n" + lines.join("\n");
+}
+
+function render(){
+  var s = stats();
+  document.getElementById("heroNum").textContent = s.left;
+  document.getElementById("heroSub").textContent =
+    s.left === 0 ? "acabou — álbum fechado" : "figurinhas faltando de " + s.total;
+  document.getElementById("kFalta").textContent = s.left;
+  document.getElementById("kAchei").textContent = s.have;
+  document.getElementById("kPct").textContent =
+    (s.total ? Math.round(s.have * 100 / s.total) : 0) + "%";
+
+  var g = allGroups(), i, j, html = "";
+
+  var strip = "";
+  for(i=0;i<g.length;i++){
+    for(j=0;j<g[i][1].length;j++){
+      strip += '<div class="cell' + (got[idOf(g[i][0],g[i][1][j])] ? " on" : "") + '"></div>';
+    }
+  }
+  document.getElementById("strip").innerHTML = strip;
+
+  var q = document.getElementById("q").value.trim().toUpperCase();
+
+  for(i=0;i<g.length;i++){
+    var c = g[i][0], nums = g[i][1];
+    if(q && c.indexOf(q) < 0) continue;
+
+    var chips = "", left = 0;
+    for(j=0;j<nums.length;j++){
+      var n = nums[j], has = !!got[idOf(c,n)];
+      if(!has) left++;
+      if(filter === "falta" && has) continue;
+      if(filter === "achei" && !has) continue;
+      chips += '<button class="chip' + (has ? " got" : "") + '" onclick="toggle(\'' + c + '\',' + n + ')">' + n + '</button>';
+    }
+    if(chips === "") continue;
+
+    html += '<div class="grp' + (left === 0 ? " done" : "") + '">' +
+              '<h3><span>' + c + '</span><em>' + (left === 0 ? "completo" : "faltam " + left) + '</em></h3>' +
+              '<div class="chips">' + chips + '</div>' +
+            '</div>';
+  }
+
+  if(html === ""){
+    var msg = filter === "achei" ? "Você ainda não marcou nenhuma." :
+              (q ? "Nenhuma seleção com esse nome." : "Nada faltando aqui.");
+    html = '<div class="empty">' + msg + '</div>';
+  }
+  document.getElementById("grid").innerHTML = html;
+}
+
+function toggle(c,n){
+  var k = idOf(c,n);
+  if(got[k]){ delete got[k]; } else { got[k] = 1; }
+  save();
+  render();
+  var s = stats();
+  toast(got[k] ? (c + " " + n + " marcada · faltam " + s.left) : (c + " " + n + " voltou pra lista"));
+}
+
+function setFilter(f){
+  filter = f;
+  var ids = ["falta","tudo","achei"], i;
+  for(i=0;i<ids.length;i++){
+    document.getElementById("t-" + ids[i]).className = "tab" + (ids[i] === f ? " sel" : "");
+  }
+  render();
+}
+
+function addSticker(){
+  var el = document.getElementById("addIn");
+  var v = el.value.trim().toUpperCase().replace(/[^A-Z0-9]+/g, " ").trim();
+  var m = v.match(/^([A-Z]{2,4})\s*(\d{1,3})$/);
+  if(!m){ toast("Escreva assim: BRA 12"); return; }
+  var c = m[1], n = parseInt(m[2], 10);
+  extra.push([c,n]);
+  delete got[idOf(c,n)];
+  el.value = "";
+  save();
+  render();
+  toast(c + " " + n + " adicionada à lista");
+}
+
+function copyCompact(){ doCopy(remainingText(true)); }
+function copyLines(){ doCopy(remainingText(false)); }
+
+function doCopy(text){
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){
+      toast("Lista copiada");
+    }, function(){ fallbackCopy(text); });
+  } else {
+    fallbackCopy(text);
+  }
+}
+
+function fallbackCopy(text){
+  var ta = document.createElement("textarea");
+  ta.value = text;
+  ta.style.position = "fixed";
+  ta.style.top = "-1000px";
+  document.body.appendChild(ta);
+  ta.focus();
+  ta.select();
+  try{ document.execCommand("copy"); toast("Lista copiada"); }
+  catch(e){ toast("Não deu pra copiar automático"); }
+  document.body.removeChild(ta);
+}
+
+var toastTimer = null;
+function toast(msg){
+  var t = document.getElementById("toast");
+  t.textContent = msg;
+  t.className = "show";
+  if(toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.className = ""; }, 1900);
+}
+
+function resetAll(){
+  if(!confirm("Desmarcar todas as figurinhas e voltar a lista original?")) return;
+  got = {};
+  extra = [];
+  save();
+  render();
+  toast("Lista original restaurada");
+}
+
+function save(){
+  var payload = JSON.stringify({ got: got, extra: extra });
+  try{ if(window.storage) window.storage.set(KEY, payload); }catch(e){}
+  try{ localStorage.setItem(KEY, payload); }catch(e){}
+}
+
+function apply(obj){
+  if(obj && obj.got) got = obj.got;
+  if(obj && obj.extra) extra = obj.extra;
+  render();
+}
+
+function boot(){
+  var local = null;
+  try{
+    var s = localStorage.getItem(KEY);
+    if(s) local = JSON.parse(s);
+  }catch(e){}
+  if(local){ apply(local); } else { render(); }
+
+  try{
+    if(window.storage){
+      window.storage.get(KEY).then(function(r){
+        if(r && r.value && !local) apply(JSON.parse(r.value));
+      }, function(){});
+    }
+  }catch(e){}
+}
+
+boot();
+</script>
+</body>
+</html>
